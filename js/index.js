@@ -51,8 +51,7 @@ coteiner.classList.add("Conteiner")
 body.appendChild(coteiner)
 
 
-
-//добавление карточек товара в 
+//добавление карточек товара в
 products.forEach(el => {
     let di = document.createElement("div")
     di.classList.add("carts")
@@ -62,30 +61,42 @@ products.forEach(el => {
         <span class ="description">${el.description}</span>
         <span class = "prise">${el.prise}</span>s
         <button onclick="bying(${el.id})"class = "button">Купить</button>
-    `   
+    `
     coteiner.appendChild(di)
-    
 });
 
 // добавление карзины
 
 let car = document.createElement("div")
-
+car.classList.add("car")
 body.appendChild(car)
+let h = document.createElement("h1")
+h.textContent =  "Общая стоимость карзины:"
+h.classList.add("tsis")
 
+body.appendChild(h)
+let summPrise = 0;
 function bying(nomberId){
-    console.log(nomberId);
-    
     let di = document.createElement("div")
     di.classList.add("carts")
-    di.innerHTML = `    
+    di.innerHTML = `
         <img src="${products[nomberId-1].img}" alt="">
         <h2 class = "title2">${products[nomberId-1].title}</h2>
-        
-        <span class = "prise2">${products[nomberId-1].description}</span>s
-        <button class = "button2">Удалить</button>
-    `   
+        <span class = "prise2">${products[nomberId-1].prise}</span>s
+        <button onclick="removecar(${el.id})"class = "button2">Удалить</button>
+    `
+    let numberstr = (products[nomberId-1].prise).split(" ")
+    summPrise +=  +numberstr[0]
+    h.textContent =  `Общая стоимость карзины:${summPrise}`
+
+    di.style.maxWidth = "150px"
     car.appendChild(di)
 }
+
+//Удалить из карзины
+function removecar() {
+    
+}
+
 
 

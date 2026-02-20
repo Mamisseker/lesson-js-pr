@@ -47,6 +47,25 @@ body
     justify-content: center;
     align-items: center;
     height: 100vh;
+    position: relative;
+}
+
+.car
+{
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    max-width: 350px;
+    position: absolute;
+    left:0;
+    top:0;
+    gap:20px
+}
+
+.tsis
+{
+    position:absolute;
+    right: 0;
+    top:0;
 }
 
 
