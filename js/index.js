@@ -83,7 +83,7 @@ function bying(nomberId){
         <img src="${products[nomberId-1].img}" alt="">
         <h2 class = "title2">${products[nomberId-1].title}</h2>
         <span class = "prise2">${products[nomberId-1].prise}</span>s
-        <button onclick="removecar(${el.id})"class = "button2">Удалить</button>
+        <button onclick="bying(${products[nomberId-1].prise})" class ="button2">Удалить</button>
     `
     let numberstr = (products[nomberId-1].prise).split(" ")
     summPrise +=  +numberstr[0]
@@ -93,10 +93,7 @@ function bying(nomberId){
     car.appendChild(di)
 }
 
-//Удалить из карзины
-function removecar() {
-    
-}
+
 
 
 
